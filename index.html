@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Markdown Previewer</title>
+<style>
+  textarea { width: 45%; height: 200px; float: left; margin: 10px; }
+  #preview { width: 45%; float: right; border: 1px solid #ccc; padding: 10px; min-height: 200px; }
+</style>
+</head>
+<body>
+  <h2>Markdown Previewer</h2>
+  <textarea id="editor" placeholder="# Type markdown here"></textarea>
+  <div id="preview"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script>
+    const editor = document.getElementById("editor");
+    const preview = document.getElementById("preview");
+
+    editor.addEventListener("input", () => {
+      preview.innerHTML = marked.parse(editor.value);
+    });
+  </script>
+</body>
+</html>
